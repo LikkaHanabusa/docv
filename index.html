@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="XRbIX3nDkenRFN-IUgfj5rO2l8Aaw6JMvLVR0s1Hfyw" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AIの修正案を差分で確認できます。DocV 1.0.0 は個人・商用ともに無料です。">
-<title>テストだけ変わった要求を探す | DocV — VS Code で Markdown 仕様書をレビュー</title>
+<link rel="canonical" href="https://likkahanabusa.github.io/docv/">
+<link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
+<link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
+<link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
+<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AI の修正案を差分で確認できます。個人・商用ともに無料です。">
+<title>テストだけ変わった要求を探す | DocV – Markdown Git Diff &amp; Review</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#162c36;--muted:#465e68;--line:#d4dfde;--green:#00604c;--pale:#e6f5ed;--mono:Consolas,monospace}
@@ -39,12 +43,20 @@ blockquote p{font-weight:bold;margin-top:8px}
 footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 @media(max-width:850px){main,header,footer{max-width:610px}.hero,.columns{grid-template-columns:1fr;gap:24px}nav{gap:15px;font-size:13px}h1{font-size:clamp(26px,7.5vw,40px)}section{padding:30px 0}pre,figure{padding:15px}pre,table{font-size:13px}td,th{padding:9px 3px}}
 @media print{.hero,section{break-inside:avoid;padding:18px 0}nav{display:none}pre{color:inherit;background:white}pre b{color:var(--green)}}
+.language{display:inline-flex;align-items:center;gap:9px;font-weight:bold;font-size:14px}
+.language span{color:var(--muted);font-weight:400}
+html[lang=en] body{font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+html[lang=en] h1{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+html[lang=en] pre{font-size:14px;line-height:1.65}
+.hero>div,.columns>*{min-width:0}
+@media(max-width:850px){header nav{order:3;width:100%;justify-content:flex-start}html[lang=en] pre{font-size:13px}}
 </style>
 </head>
 <body id="top">
 <header>
 <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DocV</div>
 <nav aria-label="操作例"><a href="#trace">変更追跡</a><a href="#comment">文中コメント</a><a href="#ai">AI 修正案</a></nav>
+<div class="language"><span aria-current="page">日本語</span><a lang="en" hreflang="en" href="en/">English</a></div>
 </header>
 <main>
 <div class="hero">
@@ -53,7 +65,8 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 <h1>仕様は30秒のまま。<br><em>テストだけ60秒</em>に。</h1>
 <p>DocV は、Git で管理する Markdown 仕様書から、要求ごとに実装とテストの変更をたどれる VS Code 拡張です。テストだけが変わった要求を見つけ、その一文に指摘を残せます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<p class="status">DocV 1.0.0 は個人・商用ともに無料です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">DocV 1.1.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 </div>
 <figure>
 <div class="key">REQ-001　接続待ち<span>テストのみ変更</span></div>
@@ -71,8 +84,9 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 <div>
 <small>01　/　変更追跡</small>
 <h2>どの要求のテストが変わった？</h2>
-<p>仕様書に要求 ID と、実装・テストへの相対リンクを書きます。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
+<p>信頼済みのフォルダーで、Git にコミットした Markdown 仕様書を開きます。要求 ID と実装・テストへの相対リンクを例のように記載します。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
 <p>この例では「テストのみ変更」と表示され、期待値を30から60に変えた行を確認できます。比較対象はリンク先のファイル全体です。DocV はテストを実行しません。</p>
+<p>日本語の欄名と <code>Acceptance criteria</code>、<code>Implementation</code>、<code>Tests</code> を同じ要求の中で併用できます。</p>
 </div>
 <pre aria-label="Markdown 仕様書の例"><code><b>### REQ-001 接続待ち</b>
 
@@ -85,7 +99,7 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 <small>02　/　文中コメント</small>
 <h2>Word のように一文を選んで返信できる？</h2>
 <p>プレビューで一文を選び「コメントを追加」を押します。Git の表示名を確認して投稿すると、その箇所から返信や解決ができます。表示名は編集でき、本人認証には使いません。</p>
-<p>会話は文書の隣の <code>.docv</code> に保存します。別の PC で読むにはこのフォルダーも共有してください。別々の Git クローンには自動で届きません。</p>
+<p>会話は文書の隣の <code>.docv</code> に保存します。フォルダーを読める人には投稿や引用が見えます。別の PC で読むにはこのフォルダーも共有してください。別々の Git クローンには自動で届きません。</p>
 </div>
 <blockquote><small>指摘の例　/　「接続待ちは30秒とする。」</small><p>テストの期待値が60秒になっています。仕様変更の予定はありますか？</p></blockquote>
 </section>
@@ -93,14 +107,14 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 <div>
 <small>03　/　AI 修正案</small>
 <h2>一つの指摘だけを AI に渡せる？</h2>
-<p>未解決の会話から指摘か返信を一つ選び、依頼文の全文を確認できます。修正案と原文の差分を読み、承認した範囲だけを Markdown に反映します。実装やテストは書き換えません。</p>
+<p>比較先を「現在の本文」にして、未解決の会話から指摘か返信を一つ選び、依頼文の全文を確認できます。修正案と原文の差分を読み、承認した範囲だけを Markdown に反映します。実装やテストは書き換えません。</p>
 </div>
 <div>
 <p><strong>送信する前に</strong></p>
-<p>VS Code のモデルを選んで送信すると、引用や原文を含む依頼文が提供元に渡ります。機密情報と提供元の利用条件・料金をご確認ください。手入力の修正案でも差分を確認できます。</p>
+<p>VS Code のモデルを選んで送信すると、ファイル名、版、要求 ID（あれば）、引用、選んだ投稿、指定した原文、期待結果を含む依頼文が提供元に渡ります。機密情報と提供元の利用条件・料金をご確認ください。手入力の修正案でも差分を確認できます。</p>
 </div>
 </section>
 </main>
-<footer><span>DocV 1.0.0　/　Windows で動作確認　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.1.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>

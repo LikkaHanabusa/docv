@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="XRbIX3nDkenRFN-IUgfj5rO2l8Aaw6JMvLVR0s1Hfyw" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://likkahanabusa.github.io/docv/en/">
+<link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
+<link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
+<link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
+<meta name="description" content="Compare Markdown across Git revisions in VS Code, add inline comments and trace changes from requirements to code and tests. Free for personal and commercial use.">
+<title>DocV – Markdown Git Diff &amp; Review for VS Code</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162c36;--muted:#465e68;--line:#d4dfde;--green:#00604c;--pale:#e6f5ed;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#fbfcf9;font:16px/1.85 "Yu Gothic Medium","Meiryo",sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1080px,90%);margin:auto}header,footer,.brand,nav,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font:bold 26px/1.3 Arial,sans-serif;letter-spacing:-1px;gap:10px}
+.mark{display:grid;gap:4px;transform:skewY(-11deg)}.mark i{height:5px;width:24px;background:#12976d}.mark i:first-child{margin-left:5px;background:var(--ink)}.mark i:last-child{margin-left:10px;width:14px}
+nav{gap:24px;font-size:14px;font-weight:bold}
+a{color:var(--green);text-underline-offset:5px;text-decoration-thickness:1px}a:hover,a:focus-visible{text-decoration-thickness:3px}
+.hero,.columns{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.hero{padding:clamp(40px,6vw,82px) 0}
+small,.label{font:bold 13px/1.6 Arial,"Meiryo",sans-serif;color:var(--green);letter-spacing:.055em}
+h1,h2,p,pre,figure,blockquote{margin:0}p+p{margin-top:12px}
+h1{font-size:clamp(29px,3.55vw,46px);line-height:1.42;letter-spacing:-.045em;margin:18px 0 21px}
+h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 70%,#cbefda 70%)}
+h2{font-size:clamp(21px,2.25vw,28px);line-height:1.55;letter-spacing:-.03em;margin:8px 0 16px;text-wrap:balance}
+.status,figcaption,footer{font-size:13px;color:var(--muted)}.status{margin:12px 0 0}.install{display:inline-block;margin-top:22px;padding:11px 20px;border-radius:6px;background:var(--green);color:#fff;font-weight:bold;text-decoration:none;line-height:1.6}.install:hover,.install:focus-visible{background:#004b3b;text-decoration:underline}
+figure{background:white;border:1px solid #b9ccc9;border-radius:12px;padding:23px;box-shadow:0 12px 32px #14383b0b}
+.key{font-size:14px;font-weight:bold;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.key span{color:#77430a;background:#fff0ce;padding:1px 9px;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 13px}
+td,th{padding:10px 6px;border-bottom:1px solid #e4ebe8;text-align:left}
+thead{font-size:12px;color:var(--muted)}td:last-child,thead th:last-child{text-align:right}
+del{color:#933f30}ins{color:var(--green);font-weight:bold;background:var(--pale)}
+section{border-top:1px solid var(--line);padding:40px 0;scroll-margin-top:18px}
+pre{background:var(--ink);color:#f6faf8;border-radius:9px;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 var(--mono)}
+pre b{color:#94edc9}code{font-family:var(--mono)}
+blockquote{border-left:4px solid #249977;background:var(--pale);padding:22px;color:#103c33}
+blockquote p{font-weight:bold;margin-top:8px}
+footer{padding:24px 0 38px;border-top:1px solid var(--line)}
+@media(max-width:850px){main,header,footer{max-width:610px}.hero,.columns{grid-template-columns:1fr;gap:24px}nav{gap:15px;font-size:13px}h1{font-size:clamp(26px,7.5vw,40px)}section{padding:30px 0}pre,figure{padding:15px}pre,table{font-size:13px}td,th{padding:9px 3px}}
+@media print{.hero,section{break-inside:avoid;padding:18px 0}nav{display:none}pre{color:inherit;background:white}pre b{color:var(--green)}}
+.language{display:inline-flex;align-items:center;gap:9px;font-weight:bold;font-size:14px}
+.language span{color:var(--muted);font-weight:400}
+html[lang=en] body{font-family:"Segoe UI",Arial,sans-serif;line-height:1.65}
+html[lang=en] h1{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+html[lang=en] pre{font-size:14px;line-height:1.65}
+.hero>div,.columns>*{min-width:0}
+@media(max-width:850px){header nav{order:3;width:100%;justify-content:flex-start}html[lang=en] pre{font-size:13px}}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DocV</div>
+<nav aria-label="Examples"><a href="#trace">Trace requirements</a><a href="#comment">Inline comments</a><a href="#ai">AI edits</a></nav>
+<div class="language"><a lang="ja" hreflang="ja" href="../">日本語</a><span aria-current="page">English</span></div>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="label">VS CODE EXTENSION &nbsp; / &nbsp; MARKDOWN REVIEW</div>
+<h1>The spec says 30 seconds.<br><em>The test expects 60.</em></h1>
+<p>DocV compares Markdown across Git revisions in VS Code. Follow a requirement to its code and tests, spot an unexpected change and leave a comment on the sentence it affects.</p>
+<a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
+<p class="status">DocV 1.1.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
+</div>
+<figure>
+<div class="key">REQ-001 &nbsp; Connection timeout<span>Only tests changed</span></div>
+<table aria-label="Example of a changed timeout assertion">
+<thead><tr><th scope="col">Review item</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Requirement</th><td>30 s</td><td>30 s</td><td>Unchanged</td></tr>
+<tr><th scope="row">Implementation</th><td>30 s</td><td>30 s</td><td>Unchanged</td></tr>
+<tr><th scope="row">Test expectation</th><td><del>30 s</del></td><td><ins>60 s</ins></td><td><strong>Changed</strong></td></tr>
+</tbody></table>
+<figcaption>This fictional example summarizes a review. DocV shows changed lines. The reviewer decides which value is right.</figcaption>
+</figure>
+</div>
+<section id="trace" class="columns">
+<div>
+<small>01 &nbsp; / &nbsp; REQUIREMENT TRACEABILITY</small>
+<h2>Which requirement has a changed test?</h2>
+<p>Give the requirement an ID and link to its implementation and tests with relative paths. Open the committed Markdown file in a trusted folder. Run <strong>DocV: Show Changes from Git History</strong>, pick a base commit and select <strong>Trace Requirements</strong>.</p>
+<p>For REQ-001, check the assertion that changed from 30 to 60. DocV compares whole linked files. If several requirements share one test file, check which test changed. DocV does not run the tests.</p>
+<p>You can mix English and Japanese field labels in the same requirement, regardless of the interface language.</p>
+</div>
+<pre aria-label="Example Markdown specification"><code><b>### REQ-001 Connection timeout</b>
+
+- Acceptance criteria: The connection timeout is 30 seconds.
+- Implementation: [Connection](./transfer.js)
+- Automated tests: [Timeout](./transfer.test.js)</code></pre>
+</section>
+<section id="comment" class="columns">
+<div>
+<small>02 &nbsp; / &nbsp; INLINE COMMENTS</small>
+<h2>How do I discuss one sentence?</h2>
+<p>Select a sentence in the preview and choose <strong>Add comment</strong>. In the Markdown editor, right-click a selection and choose <strong>DocV: Comment on Selection</strong>. Check your display name before posting. You can edit the name suggested by Git. DocV does not verify identities.</p>
+<p>Reply or resolve the thread at the passage. Anyone with access to the <code>.docv</code> folder beside the document can read the comments and quotes. Share that folder with the document to collaborate. Separate Git clones do not sync these conversations automatically.</p>
+</div>
+<blockquote><small>Comment on “The connection timeout is 30 seconds.”</small><p>The test now expects 60 seconds. Have we agreed to change the timeout?</p></blockquote>
+</section>
+<section id="ai" class="columns">
+<div>
+<small>03 &nbsp; / &nbsp; AI EDITS</small>
+<h2>Can I review a proposed edit first?</h2>
+<p>Set the target to <strong>Current document</strong>. In an unresolved thread, choose <strong>Ask AI to revise</strong>. Select one comment or reply and read the full prompt. Review the suggested changes as a diff. DocV replaces only the passage you approve in the Markdown file. It leaves the code and tests untouched.</p>
+</div>
+<div>
+<p><strong>Before you send</strong></p>
+<p>When you confirm sending to a model in VS Code, its provider receives the filename, revision, requirement ID if present, quote, selected message, source passage and expected result. Check for sensitive text and review the provider’s terms. You can also type your own replacement and compare it locally.</p>
+</div>
+</section>
+</main>
+<footer><span>DocV 1.1.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
