@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AIの修正案を差分で確認できます。開発中の 0.3.0 の操作例を紹介します。">
+<title>テストだけ変わった要求を探す | DocV — VS Code で Markdown 仕様書をレビュー</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162c36;--muted:#465e68;--line:#d4dfde;--green:#00604c;--pale:#e6f5ed;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#fbfcf9;font:16px/1.85 "Yu Gothic Medium","Meiryo",sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1080px,90%);margin:auto}header,footer,.brand,nav,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font:bold 26px/1.3 Arial,sans-serif;letter-spacing:-1px;gap:10px}
+.mark{display:grid;gap:4px;transform:skewY(-11deg)}.mark i{height:5px;width:24px;background:#12976d}.mark i:first-child{margin-left:5px;background:var(--ink)}.mark i:last-child{margin-left:10px;width:14px}
+nav{gap:24px;font-size:14px;font-weight:bold}
+a{color:var(--green);text-underline-offset:5px;text-decoration-thickness:1px}a:hover,a:focus-visible{text-decoration-thickness:3px}
+.hero,.columns{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.hero{padding:clamp(40px,6vw,82px) 0}
+small,.label{font:bold 13px/1.6 Arial,"Meiryo",sans-serif;color:var(--green);letter-spacing:.055em}
+h1,h2,p,pre,figure,blockquote{margin:0}p+p{margin-top:12px}
+h1{font-size:clamp(29px,3.55vw,46px);line-height:1.42;letter-spacing:-.045em;margin:18px 0 21px}
+h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 70%,#cbefda 70%)}
+h2{font-size:clamp(21px,2.25vw,28px);line-height:1.55;letter-spacing:-.03em;margin:8px 0 16px;text-wrap:balance}
+.status,figcaption,footer{font-size:13px;color:var(--muted)}.status{margin-top:18px}
+figure{background:white;border:1px solid #b9ccc9;border-radius:12px;padding:23px;box-shadow:0 12px 32px #14383b0b}
+.key{font-size:14px;font-weight:bold;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.key span{color:#77430a;background:#fff0ce;padding:1px 9px;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 13px}
+td,th{padding:10px 6px;border-bottom:1px solid #e4ebe8;text-align:left}
+thead{font-size:12px;color:var(--muted)}td:last-child,thead th:last-child{text-align:right}
+del{color:#933f30}ins{color:var(--green);font-weight:bold;background:var(--pale)}
+section{border-top:1px solid var(--line);padding:40px 0;scroll-margin-top:18px}
+pre{background:var(--ink);color:#f6faf8;border-radius:9px;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 var(--mono)}
+pre b{color:#94edc9}code{font-family:var(--mono)}
+blockquote{border-left:4px solid #249977;background:var(--pale);padding:22px;color:#103c33}
+blockquote p{font-weight:bold;margin-top:8px}
+footer{padding:24px 0 38px;border-top:1px solid var(--line)}
+@media(max-width:850px){main,header,footer{max-width:610px}.hero,.columns{grid-template-columns:1fr;gap:24px}nav{gap:15px;font-size:13px}h1{font-size:clamp(26px,7.5vw,40px)}section{padding:30px 0}pre,figure{padding:15px}pre,table{font-size:13px}td,th{padding:9px 3px}}
+@media print{.hero,section{break-inside:avoid;padding:18px 0}nav{display:none}pre{color:inherit;background:white}pre b{color:var(--green)}}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DocV</div>
+<nav aria-label="操作例"><a href="#trace">変更追跡</a><a href="#comment">文中コメント</a><a href="#ai">AI 修正案</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="label">VS Code 拡張　/　Markdown 仕様書のレビュー</div>
+<h1>仕様は30秒のまま。<br><em>テストだけ60秒</em>に。</h1>
+<p>DocV は、Git で管理する Markdown 仕様書から、要求ごとに実装とテストの変更をたどれる VS Code 拡張です。テストだけが変わった要求を見つけ、その一文に指摘を残せます。</p>
+<p class="status">開発中の 0.3.0 で確認した例です。一般配布は開始していません。</p>
+</div>
+<figure>
+<div class="key">REQ-001　接続待ち<span>テストのみ変更</span></div>
+<table aria-label="接続待ちの変更例">
+<thead><tr><th scope="col">確認対象</th><th scope="col">前回</th><th scope="col">今回</th><th scope="col">差分</th></tr></thead>
+<tbody>
+<tr><th scope="row">仕様の一文</th><td>30秒</td><td>30秒</td><td>変更なし</td></tr>
+<tr><th scope="row">実装</th><td>30秒</td><td>30秒</td><td>変更なし</td></tr>
+<tr><th scope="row">テストの期待値</th><td><del>30秒</del></td><td><ins>60秒</ins></td><td><strong>変更あり</strong></td></tr>
+</tbody></table>
+<figcaption>架空の例を表に整理しました。DocV が示すのはファイルの変更箇所です。どの値が正しいかは、担当者が差分を読んで判断します。</figcaption>
+</figure>
+</div>
+<section id="trace" class="columns">
+<div>
+<small>01　/　変更追跡</small>
+<h2>どの要求のテストが変わった？</h2>
+<p>仕様書に要求 ID と、実装・テストへの相対リンクを書きます。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
+<p>この例では「テストのみ変更」と表示され、期待値を30から60に変えた行を確認できます。比較対象はリンク先のファイル全体です。DocV はテストを実行しません。</p>
+</div>
+<pre aria-label="Markdown 仕様書の例"><code><b>### REQ-001 接続待ち</b>
+
+- 受入条件　接続待ちは30秒とする。
+- 実装 [通信処理](./transfer.js)
+- 自動 [確認テスト](./transfer.test.js)</code></pre>
+</section>
+<section id="comment" class="columns">
+<div>
+<small>02　/　文中コメント</small>
+<h2>Word のように一文を選んで返信できる？</h2>
+<p>プレビューで一文を選び「コメントを追加」を押します。Git の表示名を確認して投稿すると、その箇所から返信や解決ができます。表示名は編集でき、本人認証には使いません。</p>
+<p>会話は文書の隣の <code>.docv</code> に保存します。別の PC で読むにはこのフォルダーも共有してください。別々の Git クローンには自動で届きません。</p>
+</div>
+<blockquote><small>指摘の例　/　「接続待ちは30秒とする。」</small><p>テストの期待値が60秒になっています。仕様変更の予定はありますか？</p></blockquote>
+</section>
+<section id="ai" class="columns">
+<div>
+<small>03　/　AI 修正案</small>
+<h2>一つの指摘だけを AI に渡せる？</h2>
+<p>未解決の会話から指摘か返信を一つ選び、依頼文の全文を確認できます。修正案と原文の差分を読み、承認した範囲だけを Markdown に反映します。実装やテストは書き換えません。</p>
+</div>
+<div>
+<p><strong>送信する前に</strong></p>
+<p>VS Code のモデルを選んで送信すると、引用や原文を含む依頼文が提供元に渡ります。機密情報と提供元の利用条件・料金をご確認ください。手入力の修正案でも差分を確認できます。</p>
+</div>
+</section>
+</main>
+<footer><span>DocV 0.3.0　/　Windows で動作確認　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+</body>
+</html>
