@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="XRbIX3nDkenRFN-IUgfj5rO2l8Aaw6JMvLVR0s1Hfyw" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AIの修正案を差分で確認できます。開発中の 0.3.0 の操作例を紹介します。">
+<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AIの修正案を差分で確認できます。DocV 1.0.0 は個人・商用ともに無料です。">
 <title>テストだけ変わった要求を探す | DocV — VS Code で Markdown 仕様書をレビュー</title>
 <style>
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ h1,h2,p,pre,figure,blockquote{margin:0}p+p{margin-top:12px}
 h1{font-size:clamp(29px,3.55vw,46px);line-height:1.42;letter-spacing:-.045em;margin:18px 0 21px}
 h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 70%,#cbefda 70%)}
 h2{font-size:clamp(21px,2.25vw,28px);line-height:1.55;letter-spacing:-.03em;margin:8px 0 16px;text-wrap:balance}
-.status,figcaption,footer{font-size:13px;color:var(--muted)}.status{margin-top:18px}
+.status,figcaption,footer{font-size:13px;color:var(--muted)}.status{margin:12px 0 0}.install{display:inline-block;margin-top:22px;padding:11px 20px;border-radius:6px;background:var(--green);color:#fff;font-weight:bold;text-decoration:none;line-height:1.6}.install:hover,.install:focus-visible{background:#004b3b;text-decoration:underline}
 figure{background:white;border:1px solid #b9ccc9;border-radius:12px;padding:23px;box-shadow:0 12px 32px #14383b0b}
 .key{font-size:14px;font-weight:bold;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .key span{color:#77430a;background:#fff0ce;padding:1px 9px;border-radius:4px}
@@ -52,7 +52,8 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 <div class="label">VS Code 拡張　/　Markdown 仕様書のレビュー</div>
 <h1>仕様は30秒のまま。<br><em>テストだけ60秒</em>に。</h1>
 <p>DocV は、Git で管理する Markdown 仕様書から、要求ごとに実装とテストの変更をたどれる VS Code 拡張です。テストだけが変わった要求を見つけ、その一文に指摘を残せます。</p>
-<p class="status">開発中の 0.3.0 で確認した例です。一般配布は開始していません。</p>
+<a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
+<p class="status">DocV 1.0.0 は個人・商用ともに無料です。外部 AI の料金や利用枠は提供元によります。</p>
 </div>
 <figure>
 <div class="key">REQ-001　接続待ち<span>テストのみ変更</span></div>
@@ -100,6 +101,6 @@ footer{padding:24px 0 38px;border-top:1px solid var(--line)}
 </div>
 </section>
 </main>
-<footer><span>DocV 0.3.0　/　Windows で動作確認　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.0.0　/　Windows で動作確認　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>
