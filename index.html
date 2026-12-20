@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="DocV は VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。文中にコメントを付け、未返信の指摘を検索して、最初の返信が必要な箇所を見つけられます。要求から実装とテストの変更もたどれます。">
+<meta name="description" content="DocV は VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。変更一覧から本文へ移動し、文中コメントや未返信の指摘を確認できます。要求に関連する実装とテストの変更もたどれます。">
 <title>WordのようにMarkdownの変更履歴を読む | DocV for VS Code</title>
 <style>
 *{box-sizing:border-box}
@@ -74,7 +74,7 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <body id="top">
 <header>
 <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DocV</div>
-<nav aria-label="操作例"><a href="#trace">変更追跡</a><a href="#comment">文中コメント</a><a href="#ai">AI 修正案</a></nav>
+<nav aria-label="操作例"><a href="#changes">変更一覧</a><a href="#trace">変更追跡</a><a href="#comment">文中コメント</a><a href="#ai">AI 修正案</a></nav>
 <div class="language"><span aria-current="page">日本語</span><a lang="en" hreflang="en" href="en/">English</a></div>
 </header>
 <main>
@@ -84,21 +84,34 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h1>Wordのように、<br>Markdownの<br><em>変更履歴を読む</em></h1>
 <p>DocV で Git の過去版と編集中の Markdown を比べると、削除には取り消し線、追加には下線が付きます。気になる一文を選んでコメントし、その場で返信を追えます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<a class="whats-new" href="#comment">1.6.0 の新機能を見る ↓</a>
+<a class="whats-new" href="#changes">1.7.0 の新機能を見る ↓</a>
 </div>
 <figure class="screen">
 <a href="review-ja.png"><img src="review-ja.png" width="1114" height="748" alt="DocV の変更履歴で、待ち時間の30秒に取り消し線、60秒に下線が付いた画面を拡大"></a>
-<figcaption>DocV 1.6.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
+<figcaption>DocV 1.7.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.6.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">DocV 1.7.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
 <p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 <p class="status">対象は Git 管理の Markdown です。Word ファイルの編集、変更ごとの承諾・却下、キー入力ごとの履歴記録には対応していません。</p>
 </div>
+<section id="changes" class="columns">
+<div>
+<small>01　/　変更一覧</small>
+<h2>30秒から60秒に変わったのはどこ？</h2>
+<p>Git にコミットした Markdown を開き、コマンドパレットから「DocV: Git 履歴から変更を表示」を実行して、比較元を選びます。</p>
+<p>「変更履歴」または「原文差分」で <strong>変更一覧</strong> を開きます。変更前が「30」、変更後が「60」の置換を選ぶと、本文のタイムアウトの一文に移動します。矢印で次の変更へ進むと、再試行回数の変更も確認できます。</p>
+<p>追加・削除・置換の抜粋は1ページに最大50件。今の位置に戻るには、項目を選ばずに <kbd>Esc</kbd> を押します。</p>
+</div>
+<figure class="screen">
+<a href="changes-ja.png"><img src="changes-ja.png" width="1114" height="748" loading="lazy" alt="変更一覧で30から60、2から3、5から10への置換を並べた画面を拡大"></a>
+<figcaption>1件目は接続待ち時間、2件目は再試行回数、3件目は再試行の間隔です。</figcaption>
+</figure>
+</section>
 <section id="trace" class="columns">
 <div>
-<small>01　/　変更追跡</small>
+<small>02　/　変更追跡</small>
 <h2>仕様は30秒のまま、テストだけ60秒になったら？</h2>
 <p>信頼済みのフォルダーで、Git にコミットした Markdown 仕様書を開きます。要求 ID と実装・テストへの相対リンクを例のように記載します。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
 <p>「<strong>テストのみ変更</strong>」を選び、要求 ID の一部（<code>req-00</code> など）で絞ります。REQ-001 を開くと、期待値が30から60に変わった行を確認できます。</p>
@@ -127,10 +140,10 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </section>
 <section id="comment" class="columns">
 <div>
-<small>02　/　文中コメント</small>
+<small>03　/　文中コメント</small>
 <h2>API に関する指摘で、まだ返信がないのは？</h2>
 <p>プレビューで一文を選び「コメントを追加」を押します。Git の表示名を確認して投稿すると、その箇所から返信や解決ができます。表示名は編集でき、本人認証には使いません。</p>
-<p><strong>1.6.0 の新機能</strong>　「コメントを検索」に <code>API</code> と入力し、<strong>未返信</strong> を選びます。「API」に一致する未解決の会話のうち、まだ誰も返信していないものだけを <strong>次</strong> と <strong>前</strong> でたどれます。</p>
+<p>「コメントを検索」に <code>API</code> と入力し、<strong>未返信</strong> を選びます。「API」に一致する未解決の会話のうち、まだ誰も返信していないものだけを <strong>次</strong> と <strong>前</strong> でたどれます。</p>
 <p>投稿者本人の返信も数えます。下書きは数えません。未返信が0件でも、<strong>未解決</strong> に切り替えると対応が残っている指摘を確認できます。</p>
 <p>投稿・返信・引用・表示名から検索できます。<strong>解除</strong> で検索語だけを消せます。検索語は保存も送信もしません。</p>
 <p>会話は文書の隣の <code>.docv</code> に保存します。フォルダーを読める人には投稿や引用が見えます。別の PC で読むにはこのフォルダーも共有してください。別々の Git クローンには自動で届きません。</p>
@@ -142,7 +155,7 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </section>
 <section id="ai" class="columns">
 <div>
-<small>03　/　AI 修正案</small>
+<small>04　/　AI 修正案</small>
 <h2>一つの指摘だけを AI に渡せる？</h2>
 <p>比較先を「現在の本文」にして、未解決の会話から指摘か返信を一つ選び、依頼文の全文を確認できます。修正案と原文の差分を読み、承認した範囲だけを Markdown に反映します。実装やテストは書き換えません。</p>
 </div>
@@ -152,6 +165,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.6.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.7.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>

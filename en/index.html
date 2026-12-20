@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, search comments for unanswered questions and trace changes to code and tests with DocV.">
+<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, jump to edits from a list, find unanswered comments and trace changes to code and tests.">
 <title>Word-style Track Changes for Markdown in VS Code | DocV</title>
 <style>
 *{box-sizing:border-box}
@@ -74,7 +74,7 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <body id="top">
 <header>
 <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DocV</div>
-<nav aria-label="Examples"><a href="#trace">Trace requirements</a><a href="#comment">Inline comments</a><a href="#ai">AI edits</a></nav>
+<nav aria-label="Examples"><a href="#changes">List changes</a><a href="#trace">Trace requirements</a><a href="#comment">Inline comments</a><a href="#ai">AI edits</a></nav>
 <div class="language"><a lang="ja" hreflang="ja" href="../">日本語</a><span aria-current="page">English</span></div>
 </header>
 <main>
@@ -84,21 +84,34 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h1>Review Markdown in VS&nbsp;Code with changes marked like <em>Word’s Track Changes</em></h1>
 <p>Compare a Git revision with the Markdown you’re editing. DocV strikes through deletions and underlines additions. Select a sentence to comment and follow replies in context.</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
-<a class="whats-new" href="#comment">What’s new in 1.6.0 ↓</a>
+<a class="whats-new" href="#changes">What’s new in 1.7.0 ↓</a>
 </div>
 <figure class="screen">
 <a href="../review-en.png"><img src="../review-en.png" width="1114" height="748" alt="Enlarge the DocV preview showing 30 seconds struck through and 60 seconds underlined"></a>
-<figcaption>DocV 1.6.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
+<figcaption>DocV 1.7.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.6.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV 1.7.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
 <p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
 <p class="status">DocV compares Markdown tracked in Git. It does not edit Word files, accept or reject individual revisions, or record every keystroke.</p>
 </div>
+<section id="changes" class="columns">
+<div>
+<small>01 &nbsp; / &nbsp; LIST CHANGES</small>
+<h2>Where did the timeout change from 30 to 60 seconds?</h2>
+<p>Open a Markdown file committed to Git. Run <strong>DocV: Show Changes from Git History</strong> from the Command Palette and select a base revision.</p>
+<p>Choose <strong>List Changes</strong> in <strong>Track Changes</strong> or <strong>Source Diff</strong>. Select the replacement with 30 under Before and 60 under After to jump to the timeout sentence. The next arrow takes you to the change in the retry count.</p>
+<p>Browse up to 50 additions, deletions and replacements per page. Press <kbd>Esc</kbd> to close the list and keep your place.</p>
+</div>
+<figure class="screen">
+<a href="../changes-en.png"><img src="../changes-en.png" width="1114" height="748" loading="lazy" alt="Enlarge the list showing three replacements from 30 to 60, 2 to 3, and 5 to 10"></a>
+<figcaption>The three entries show the timeout, retry count and delay between attempts, in that order.</figcaption>
+</figure>
+</section>
 <section id="trace" class="columns">
 <div>
-<small>01 &nbsp; / &nbsp; REQUIREMENT TRACEABILITY</small>
+<small>02 &nbsp; / &nbsp; REQUIREMENT TRACEABILITY</small>
 <h2>What if only the test changed?</h2>
 <p>Give the requirement an ID and link to its implementation and tests with relative paths. Open the committed Markdown file in a trusted folder. Run <strong>DocV: Show Changes from Git History</strong>, pick a base commit and select <strong>Trace Requirements</strong>.</p>
 <p>Choose <strong>Tests only</strong> and enter part of the requirement ID, such as <code>req-00</code>. Expand REQ-001 to see the test expectation change from 30 to 60 seconds while the spec still says 30.</p>
@@ -127,10 +140,10 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </section>
 <section id="comment" class="columns">
 <div>
-<small>02 &nbsp; / &nbsp; INLINE COMMENTS</small>
+<small>03 &nbsp; / &nbsp; INLINE COMMENTS</small>
 <h2>Which API comments still need a first reply?</h2>
 <p>Select a sentence in the preview and choose <strong>Add comment</strong>. In the Markdown editor, right-click a selection and choose <strong>DocV: Comment on Selection</strong>. Check your display name before posting. You can edit the name suggested by Git. DocV does not verify identities.</p>
-<p><strong>New in 1.6.0</strong>　Type <code>API</code> in <strong>Search comments</strong> and choose <strong>Unanswered</strong>. Use <strong>Next</strong> and <strong>Previous</strong> to visit matching open threads that have no replies.</p>
+<p>Type <code>API</code> in <strong>Search comments</strong> and choose <strong>Unanswered</strong>. Use <strong>Next</strong> and <strong>Previous</strong> to visit matching open threads that have no replies.</p>
 <p>A reply from the original author counts. A draft doesn’t. Even when the unanswered count reaches zero, switch to <strong>Open</strong> to check what still needs a decision.</p>
 <p>Search includes posts, replies, quotes and display names. <strong>Clear</strong> removes only the search text. DocV does not save or send your search text.</p>
 <p>Reply or resolve the thread at the passage. Anyone with access to the <code>.docv</code> folder beside the document can read the comments and quotes. Share that folder with the document to collaborate. Separate Git clones do not sync these conversations automatically.</p>
@@ -142,7 +155,7 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </section>
 <section id="ai" class="columns">
 <div>
-<small>03 &nbsp; / &nbsp; AI EDITS</small>
+<small>04 &nbsp; / &nbsp; AI EDITS</small>
 <h2>Can I review a proposed edit first?</h2>
 <p>Set the target to <strong>Current document</strong>. In an unresolved thread, choose <strong>Ask AI to revise</strong>. Select one comment or reply and read the full prompt. Review the suggested changes as a diff. DocV replaces only the passage you approve in the Markdown file. It leaves the code and tests untouched.</p>
 </div>
@@ -152,6 +165,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.6.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>DocV 1.7.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
