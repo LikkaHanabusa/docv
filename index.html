@@ -65,7 +65,7 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 <h1>仕様は30秒のまま。<br><em>テストだけ60秒</em>に。</h1>
 <p>DocV は、Git で管理する Markdown 仕様書から、要求ごとに実装とテストの変更をたどれる VS Code 拡張です。テストだけが変わった要求を見つけ、その一文に指摘を残せます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<p class="status">DocV 1.1.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">DocV 1.2.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
 <p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 </div>
 <figure>
@@ -85,7 +85,7 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 <small>01　/　変更追跡</small>
 <h2>どの要求のテストが変わった？</h2>
 <p>信頼済みのフォルダーで、Git にコミットした Markdown 仕様書を開きます。要求 ID と実装・テストへの相対リンクを例のように記載します。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
-<p>この例では「テストのみ変更」と表示され、期待値を30から60に変えた行を確認できます。比較対象はリンク先のファイル全体です。DocV はテストを実行しません。</p>
+<p>要求 ID の一部（<code>req-00</code> など）を入力し、REQ-001 を開くと、テストの期待値が30から60に変わった行を確認できます。<strong>要確認</strong>で、参照先の欠落や警告、差分の一部省略がある要求に絞れます。</p><p>同じ仕様書で2つの要求が同じ変更済みテストファイルを参照すると、全体の集計は延べ2参照・1パスです。DocV はリンク先のファイル全体を比較し、テストは実行しません。各要求への影響は個別に確認してください。</p>
 <p>日本語の欄名と <code>Acceptance criteria</code>、<code>Implementation</code>、<code>Tests</code> を同じ要求の中で併用できます。</p>
 </div>
 <pre aria-label="Markdown 仕様書の例"><code><b>### REQ-001 接続待ち</b>
@@ -115,6 +115,6 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.1.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.2.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>

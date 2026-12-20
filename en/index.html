@@ -65,7 +65,7 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 <h1>The spec says 30 seconds.<br><em>The test expects 60.</em></h1>
 <p>DocV compares Markdown across Git revisions in VS Code. Follow a requirement to its code and tests, spot an unexpected change and leave a comment on the sentence it affects.</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
-<p class="status">DocV 1.1.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV 1.2.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
 <p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
 </div>
 <figure>
@@ -85,7 +85,7 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 <small>01 &nbsp; / &nbsp; REQUIREMENT TRACEABILITY</small>
 <h2>Which requirement has a changed test?</h2>
 <p>Give the requirement an ID and link to its implementation and tests with relative paths. Open the committed Markdown file in a trusted folder. Run <strong>DocV: Show Changes from Git History</strong>, pick a base commit and select <strong>Trace Requirements</strong>.</p>
-<p>For REQ-001, check the assertion that changed from 30 to 60. DocV compares whole linked files. If several requirements share one test file, check which test changed. DocV does not run the tests.</p>
+<p>Search by part of a requirement ID, such as <code>req-00</code>. Open REQ-001 to see the test expectation change from 30 to 60. Select <strong>Needs review</strong> to find requirements with missing references, other warnings or shortened diffs.</p><p>If two requirements in the same spec link to one changed test file, the full summary counts two references and one distinct path. DocV compares whole linked files and does not run tests. Check the impact on each requirement separately.</p>
 <p>You can mix English and Japanese field labels in the same requirement, regardless of the interface language.</p>
 </div>
 <pre aria-label="Example Markdown specification"><code><b>### REQ-001 Connection timeout</b>
@@ -115,6 +115,6 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.1.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>DocV 1.2.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
