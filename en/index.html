@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="Read Markdown diffs like Word’s Track Changes in VS Code. Compare Git revisions, comment on a sentence and trace requirements to code and tests with DocV for free.">
+<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, comment on a sentence, find open threads and trace changes to code and tests with DocV.">
 <title>Word-style Track Changes for Markdown in VS Code | DocV</title>
 <style>
 *{box-sizing:border-box}
@@ -67,6 +67,8 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 .notes p{margin:0}
 @media(min-width:851px){.hero{grid-template-columns:43% 52%}}
 @media(max-width:850px){.notes{grid-template-columns:1fr;gap:9px}}
+.whats-new{display:inline-block;font-size:14px;font-weight:bold;margin:12px 0 0 16px}
+@media(max-width:480px){.whats-new{display:block;width:fit-content;margin-left:0}}
 </style>
 </head>
 <body id="top">
@@ -82,14 +84,15 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h1>Review Markdown in VS&nbsp;Code with changes marked like <em>Word’s Track Changes</em></h1>
 <p>Compare a Git revision with the Markdown you’re editing. DocV strikes through deletions and underlines additions. Select a sentence to comment and follow replies in context.</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
+<a class="whats-new" href="#comment">What’s new in 1.4.0 ↓</a>
 </div>
 <figure class="screen">
 <a href="../review-en.png"><img src="../review-en.png" width="1114" height="748" alt="Enlarge the DocV preview showing 30 seconds struck through and 60 seconds underlined"></a>
-<figcaption>DocV 1.3.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
+<figcaption>DocV 1.4.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.3.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV 1.4.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
 <p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
 <p class="status">DocV compares Markdown tracked in Git. It does not edit Word files, accept or reject individual revisions, or record every keystroke.</p>
 </div>
@@ -99,7 +102,7 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h2>What if only the test changed?</h2>
 <p>Give the requirement an ID and link to its implementation and tests with relative paths. Open the committed Markdown file in a trusted folder. Run <strong>DocV: Show Changes from Git History</strong>, pick a base commit and select <strong>Trace Requirements</strong>.</p>
 <p>Choose <strong>Tests only</strong> and enter part of the requirement ID, such as <code>req-00</code>. Expand REQ-001 to see the test expectation change from 30 to 60 seconds while the spec still says 30.</p>
-<p><strong>New in 1.3.0</strong> &nbsp; Select two commits and open a requirement under <strong>Needs review</strong>. If DocV shortens a code or test diff, choose <strong>Open full file diff</strong> for a read-only comparison in VS Code. The file must be readable in both commits.</p>
+<p><strong>Long diffs</strong> &nbsp; Select two commits and open a requirement under <strong>Needs review</strong>. If DocV shortens a code or test diff, choose <strong>Open full file diff</strong> for a read-only comparison in VS Code. The file must be readable in both commits.</p>
 <p>If two requirements in the same spec link to one changed test file, the full summary counts two references and one distinct path. DocV compares whole linked files and does not run tests. Check the impact on each requirement separately.</p>
 <p>You can mix English and Japanese field labels in the same requirement, regardless of the interface language.</p>
 </div>
@@ -125,11 +128,16 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <section id="comment" class="columns">
 <div>
 <small>02 &nbsp; / &nbsp; INLINE COMMENTS</small>
-<h2>How do I discuss one sentence?</h2>
+<h2>Which comments are still open?</h2>
 <p>Select a sentence in the preview and choose <strong>Add comment</strong>. In the Markdown editor, right-click a selection and choose <strong>DocV: Comment on Selection</strong>. Check your display name before posting. You can edit the name suggested by Git. DocV does not verify identities.</p>
+<p><strong>New in 1.4.0</strong>　In <strong>Comments</strong>, select <strong>Open</strong>. Use <strong>Next</strong> and <strong>Previous</strong> to move between open threads. Choose <strong>Resolve</strong> to remove a thread from this list. Select <strong>All</strong> to read it again.</p>
+<p>Counts refer to threads in the current document. Replies stay with the original comment and do not increase the count.</p>
 <p>Reply or resolve the thread at the passage. Anyone with access to the <code>.docv</code> folder beside the document can read the comments and quotes. Share that folder with the document to collaborate. Separate Git clones do not sync these conversations automatically.</p>
 </div>
-<blockquote><small>Comment on “The connection timeout is 30 seconds.”</small><p>The test now expects 60 seconds. Have we agreed to change the timeout?</p></blockquote>
+<figure class="screen">
+<a href="../comments-en.png"><img src="../comments-en.png" width="785" height="550" loading="lazy" alt="Enlarge the DocV Open list showing a discussion about the connection timeout"></a>
+<figcaption>Three of four threads are open. The second open thread shows the original comment and a reply.</figcaption>
+</figure>
 </section>
 <section id="ai" class="columns">
 <div>
@@ -143,6 +151,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.3.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>DocV 1.4.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
