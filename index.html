@@ -8,8 +8,8 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="DocV は Git 管理の Markdown 仕様書をレビューする VS Code 拡張です。要求ごとに実装とテストの変更を比べ、選んだ一文にコメントし、AI の修正案を差分で確認できます。個人・商用ともに無料です。">
-<title>テストだけ変わった要求を探す | DocV – Markdown Git Diff &amp; Review</title>
+<meta name="description" content="DocV は、VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。取り消し線と下線で差分を確認し、一文にコメント。要求から実装とテストの変更もたどれます。">
+<title>WordのようにMarkdownの変更履歴を読む | DocV for VS Code</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#162c36;--muted:#465e68;--line:#d4dfde;--green:#00604c;--pale:#e6f5ed;--mono:Consolas,monospace}
@@ -50,6 +50,23 @@ html[lang=en] h1{line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
 html[lang=en] pre{font-size:14px;line-height:1.65}
 .hero>div,.columns>*{min-width:0}
 @media(max-width:850px){header nav{order:3;width:100%;justify-content:flex-start}html[lang=en] pre{font-size:13px}}
+.screen{padding:0;overflow:hidden;min-width:0}
+.screen a,.screen img{display:block;width:100%;height:auto}
+.screen a{cursor:zoom-in}
+.screen a:focus-visible{outline:3px solid var(--green);outline-offset:-4px}
+.screen figcaption{border-top:1px solid var(--line);padding:12px 16px;background:#f3f8f5}
+.screen del,.screen ins{padding:1px 4px;font-weight:bold;font-size:15px}
+.screen del{background:#ffe4df}
+.screen ins{background:#d1eddd}
+.trace-example{display:grid;gap:20px}
+html[lang=ja] h1{line-height:1.28;word-break:keep-all}
+html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
+@media(max-width:480px){html[lang=en] h1{font-size:28px}html[lang=ja] h1{font-size:clamp(24px,7.6vw,34px)}}
+.hero{padding:clamp(30px,4.4vw,64px) 0 26px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:20px 0 30px;border-top:1px solid var(--line)}
+.notes p{margin:0}
+@media(min-width:851px){.hero{grid-template-columns:43% 52%}}
+@media(max-width:850px){.notes{grid-template-columns:1fr;gap:9px}}
 </style>
 </head>
 <body id="top">
@@ -62,12 +79,31 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 <div class="hero">
 <div>
 <div class="label">VS Code 拡張　/　Markdown 仕様書のレビュー</div>
-<h1>仕様は30秒のまま。<br><em>テストだけ60秒</em>に。</h1>
-<p>DocV は、Git で管理する Markdown 仕様書から、要求ごとに実装とテストの変更をたどれる VS Code 拡張です。テストだけが変わった要求を見つけ、その一文に指摘を残せます。</p>
+<h1>Wordのように、<br>Markdownの<br><em>変更履歴を読む</em></h1>
+<p>DocV で Git の過去版と編集中の Markdown を比べると、削除には取り消し線、追加には下線が付きます。気になる一文を選んでコメントし、その場で返信を追えます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<p class="status">DocV 1.2.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
-<p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 </div>
+<figure class="screen">
+<a href="review-ja.png"><img src="review-ja.png" width="1114" height="748" alt="DocV の変更履歴で、待ち時間の30秒に取り消し線、60秒に下線が付いた画面を拡大"></a>
+<figcaption>DocV 1.3.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
+</figure>
+</div>
+<div class="notes">
+<p class="status">DocV 1.3.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
+<p class="status">対象は Git 管理の Markdown です。Word ファイルの編集、変更ごとの承諾・却下、キー入力ごとの履歴記録には対応していません。</p>
+</div>
+<section id="trace" class="columns">
+<div>
+<small>01　/　変更追跡</small>
+<h2>仕様は30秒のまま、テストだけ60秒になったら？</h2>
+<p>信頼済みのフォルダーで、Git にコミットした Markdown 仕様書を開きます。要求 ID と実装・テストへの相対リンクを例のように記載します。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
+<p>「<strong>テストのみ変更</strong>」を選び、要求 ID の一部（<code>req-00</code> など）で絞ります。REQ-001 を開くと、期待値が30から60に変わった行を確認できます。</p>
+<p><strong>1.3.0 の新機能</strong>　比較元と比較先にコミットを選び、「要確認」から要求を開きます。実装やテストの差分が一部省略されたら、「<strong>ファイル全体の差分を開く</strong>」で両方の版を読み取り専用で比較できます。両方のコミットから読めるファイルが対象です。</p>
+<p>同じ仕様書で2つの要求が同じ変更済みテストファイルを参照すると、全体の集計は延べ2参照・1パスです。DocV はリンク先のファイル全体を比較し、テストは実行しません。各要求への影響は個別に確認してください。</p>
+<p>日本語の欄名と <code>Acceptance criteria</code>、<code>Implementation</code>、<code>Tests</code> を同じ要求の中で併用できます。</p>
+</div>
+<div class="trace-example">
 <figure>
 <div class="key">REQ-001　接続待ち<span>テストのみ変更</span></div>
 <table aria-label="接続待ちの変更例">
@@ -79,20 +115,12 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 </tbody></table>
 <figcaption>架空の例を表に整理しました。DocV が示すのはファイルの変更箇所です。どの値が正しいかは、担当者が差分を読んで判断します。</figcaption>
 </figure>
-</div>
-<section id="trace" class="columns">
-<div>
-<small>01　/　変更追跡</small>
-<h2>どの要求のテストが変わった？</h2>
-<p>信頼済みのフォルダーで、Git にコミットした Markdown 仕様書を開きます。要求 ID と実装・テストへの相対リンクを例のように記載します。VS Code で「DocV: Git 履歴から変更を表示」を開き、比較元の版を選んで「変更追跡」を押します。</p>
-<p>要求 ID の一部（<code>req-00</code> など）を入力し、REQ-001 を開くと、テストの期待値が30から60に変わった行を確認できます。<strong>要確認</strong>で、参照先の欠落や警告、差分の一部省略がある要求に絞れます。</p><p>同じ仕様書で2つの要求が同じ変更済みテストファイルを参照すると、全体の集計は延べ2参照・1パスです。DocV はリンク先のファイル全体を比較し、テストは実行しません。各要求への影響は個別に確認してください。</p>
-<p>日本語の欄名と <code>Acceptance criteria</code>、<code>Implementation</code>、<code>Tests</code> を同じ要求の中で併用できます。</p>
-</div>
 <pre aria-label="Markdown 仕様書の例"><code><b>### REQ-001 接続待ち</b>
 
 - 受入条件　接続待ちは30秒とする。
 - 実装 [通信処理](./transfer.js)
 - 自動 [確認テスト](./transfer.test.js)</code></pre>
+</div>
 </section>
 <section id="comment" class="columns">
 <div>
@@ -115,6 +143,6 @@ html[lang=en] pre{font-size:14px;line-height:1.65}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.2.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.3.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>
