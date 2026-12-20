@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="DocV は VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。文中の差分にコメントし、まだ解決していない指摘だけを順に確認できます。要求から実装とテストの変更もたどれます。">
+<meta name="description" content="DocV は VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。一文にコメントを付け、返信や引用、表示名から未解決の指摘を検索できます。要求から実装とテストの変更もたどれます。">
 <title>WordのようにMarkdownの変更履歴を読む | DocV for VS Code</title>
 <style>
 *{box-sizing:border-box}
@@ -84,15 +84,15 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h1>Wordのように、<br>Markdownの<br><em>変更履歴を読む</em></h1>
 <p>DocV で Git の過去版と編集中の Markdown を比べると、削除には取り消し線、追加には下線が付きます。気になる一文を選んでコメントし、その場で返信を追えます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<a class="whats-new" href="#comment">1.4.0 の新機能を見る ↓</a>
+<a class="whats-new" href="#comment">1.5.0 の新機能を見る ↓</a>
 </div>
 <figure class="screen">
 <a href="review-ja.png"><img src="review-ja.png" width="1114" height="748" alt="DocV の変更履歴で、待ち時間の30秒に取り消し線、60秒に下線が付いた画面を拡大"></a>
-<figcaption>DocV 1.4.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
+<figcaption>DocV 1.5.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.4.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">DocV 1.5.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
 <p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 <p class="status">対象は Git 管理の Markdown です。Word ファイルの編集、変更ごとの承諾・却下、キー入力ごとの履歴記録には対応していません。</p>
 </div>
@@ -128,15 +128,15 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <section id="comment" class="columns">
 <div>
 <small>02　/　文中コメント</small>
-<h2>対応が残っている指摘だけを読むには？</h2>
+<h2>API に関する未解決の指摘を探すには？</h2>
 <p>プレビューで一文を選び「コメントを追加」を押します。Git の表示名を確認して投稿すると、その箇所から返信や解決ができます。表示名は編集でき、本人認証には使いません。</p>
-<p><strong>1.4.0 の新機能</strong>　「コメント」で <strong>未解決</strong> を選び、<strong>次</strong> と <strong>前</strong> で指摘を順にたどります。「解決」を押すと未解決の一覧から外れます。あとで読み返したいときは「全件」に戻ります。</p>
-<p>件数は、開いている文書の会話ごとに数えます。返信は元の指摘と一緒に読めます。</p>
+<p><strong>1.5.0 の新機能</strong>　「コメントを検索」に <code>API</code> と入力し、<strong>未解決</strong> を選びます。<strong>次</strong> と <strong>前</strong> で、この文書の投稿・返信・引用・表示名のどこかに「API」がある未解決の会話をたどれます。</p>
+<p>同じ会話で何度一致しても1件です。<strong>解除</strong> で検索語だけを消せます。検索語は保存も送信もしません。</p>
 <p>会話は文書の隣の <code>.docv</code> に保存します。フォルダーを読める人には投稿や引用が見えます。別の PC で読むにはこのフォルダーも共有してください。別々の Git クローンには自動で届きません。</p>
 </div>
 <figure class="screen">
-<a href="comments-ja.png"><img src="comments-ja.png" width="785" height="550" loading="lazy" alt="DocV の「未解決」一覧で接続の待ち時間に関する会話を表示した画面を拡大"></a>
-<figcaption>全4件のうち未解決は3件。2件目の指摘と、その返信を表示しています。</figcaption>
+<a href="comments-ja.png"><img src="comments-ja.png" width="806" height="672" loading="lazy" alt="「API」の検索結果からタイムアウトについての指摘と返信を表示した画面を拡大"></a>
+<figcaption>全4件のうち未解決は3件。「API」に一致した2件のうち、2件目の指摘と返信を表示しています。</figcaption>
 </figure>
 </section>
 <section id="ai" class="columns">
@@ -151,6 +151,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.4.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.5.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>

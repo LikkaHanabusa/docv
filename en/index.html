@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, comment on a sentence, find open threads and trace changes to code and tests with DocV.">
+<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, search inline comments and replies, find open threads and trace changes to code and tests with DocV.">
 <title>Word-style Track Changes for Markdown in VS Code | DocV</title>
 <style>
 *{box-sizing:border-box}
@@ -84,15 +84,15 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <h1>Review Markdown in VS&nbsp;Code with changes marked like <em>Word’s Track Changes</em></h1>
 <p>Compare a Git revision with the Markdown you’re editing. DocV strikes through deletions and underlines additions. Select a sentence to comment and follow replies in context.</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
-<a class="whats-new" href="#comment">What’s new in 1.4.0 ↓</a>
+<a class="whats-new" href="#comment">What’s new in 1.5.0 ↓</a>
 </div>
 <figure class="screen">
 <a href="../review-en.png"><img src="../review-en.png" width="1114" height="748" alt="Enlarge the DocV preview showing 30 seconds struck through and 60 seconds underlined"></a>
-<figcaption>DocV 1.4.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
+<figcaption>DocV 1.5.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.4.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV 1.5.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
 <p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
 <p class="status">DocV compares Markdown tracked in Git. It does not edit Word files, accept or reject individual revisions, or record every keystroke.</p>
 </div>
@@ -128,15 +128,15 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <section id="comment" class="columns">
 <div>
 <small>02 &nbsp; / &nbsp; INLINE COMMENTS</small>
-<h2>Which comments are still open?</h2>
+<h2>Which open comments mention the API?</h2>
 <p>Select a sentence in the preview and choose <strong>Add comment</strong>. In the Markdown editor, right-click a selection and choose <strong>DocV: Comment on Selection</strong>. Check your display name before posting. You can edit the name suggested by Git. DocV does not verify identities.</p>
-<p><strong>New in 1.4.0</strong>　In <strong>Comments</strong>, select <strong>Open</strong>. Use <strong>Next</strong> and <strong>Previous</strong> to move between open threads. Choose <strong>Resolve</strong> to remove a thread from this list. Select <strong>All</strong> to read it again.</p>
-<p>Counts refer to threads in the current document. Replies stay with the original comment and do not increase the count.</p>
+<p><strong>New in 1.5.0</strong>　Type <code>API</code> in <strong>Search comments</strong> and select <strong>Open</strong>. Use <strong>Next</strong> and <strong>Previous</strong> to visit open threads in this document that mention “API” in a post, reply, quote or display name.</p>
+<p>Each thread counts once, even if several replies match. <strong>Clear</strong> removes the search text and keeps the filter. DocV does not save or send your search text.</p>
 <p>Reply or resolve the thread at the passage. Anyone with access to the <code>.docv</code> folder beside the document can read the comments and quotes. Share that folder with the document to collaborate. Separate Git clones do not sync these conversations automatically.</p>
 </div>
 <figure class="screen">
-<a href="../comments-en.png"><img src="../comments-en.png" width="785" height="550" loading="lazy" alt="Enlarge the DocV Open list showing a discussion about the connection timeout"></a>
-<figcaption>Three of four threads are open. The second open thread shows the original comment and a reply.</figcaption>
+<a href="../comments-en.png"><img src="../comments-en.png" width="806" height="672" loading="lazy" alt="Enlarge the search results for “API” showing a question about the timeout and a reply"></a>
+<figcaption>Three of four threads are open. Two match “API”. Here’s the second match with its reply.</figcaption>
 </figure>
 </section>
 <section id="ai" class="columns">
@@ -151,6 +151,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.4.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>DocV 1.5.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
