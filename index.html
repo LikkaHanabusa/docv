@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="DocV は VS Code で Git 管理の Markdown の変更履歴を Word のように読める無料拡張です。変更一覧を追加・削除・置換で絞り込み、AI の編集で消えた条件を確認できます。文中コメントと要求の変更追跡にも対応します。">
+<meta name="description" content="VS Code で Markdown の変更履歴を Word のように読める無料拡張 DocV。Git の過去版と比較し、変更前の数値や消えた要件を検索。該当箇所に移動して文中コメントでレビューできます。">
 <title>WordのようにMarkdownの変更履歴を読む | DocV for VS Code</title>
 <style>
 *{box-sizing:border-box}
@@ -76,7 +76,10 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 .examples input:checked+label{background:var(--green);color:white}
 .examples input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
 .examples figure{display:none;box-shadow:none;border:none;border-top:1px solid var(--line);border-radius:0}
-#show-deleted:checked~.deleted,#show-replaced:checked~.replaced{display:block}
+#show-search:checked~.searched,#show-replaced:checked~.replaced,#show-deleted:checked~.deleted{display:block}
+html[lang=ja] #changes strong,.timeout{white-space:nowrap}
+.examples .screen img{aspect-ratio:1.46;object-fit:cover;object-position:center}
+@media(max-width:520px){.examples label{font-size:13px;padding:7px 6px;margin:7px 0 10px 5px}}
 </style>
 </head>
 <body id="top">
@@ -90,38 +93,44 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <div>
 <div class="label">VS Code 拡張　/　Markdown 仕様書のレビュー</div>
 <h1>Wordのように、<br>Markdownの<br><em>変更履歴を読む</em></h1>
-<p>DocV で Git の過去版と編集中の Markdown を比べると、削除には取り消し線、追加には下線が付きます。気になる一文を選んでコメントし、その場で返信を追えます。</p>
+<p>DocV で Git の過去版と編集中の Markdown を比べると、削除には取り消し線、追加には下線が付きます。変更前の数値を検索し、気になる一文を選んでコメントできます。</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Marketplace で入手する</a>
-<a class="whats-new" href="#changes">1.8.0 の新機能を見る ↓</a>
+<a class="whats-new" href="#changes">1.9.0 の新機能を見る ↓</a>
 </div>
 <figure class="screen">
-<a href="review-ja.png"><img src="review-ja.png" width="1114" height="976" alt="DocV の変更履歴で、待ち時間の30秒に取り消し線、60秒に下線が付いた画面を拡大"></a>
-<figcaption>DocV 1.8.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
+<a href="review-ja.png"><img src="review-ja.png" width="1065" height="1032" alt="DocV の変更履歴で、待ち時間の30秒に取り消し線、60秒に下線が付いた画面を拡大"></a>
+<figcaption>DocV 1.9.0 の画面　／　接続の待ち時間は <del>30</del> <ins>60</ins> 秒とする。</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.8.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
+<p class="status">DocV 1.9.0 は個人・商用ともに無料です。比較、コメント、変更追跡に AI 契約は不要です。外部 AI の料金や利用枠は提供元によります。</p>
 <p class="status">VS Code の表示言語が日本語なら日本語、それ以外なら英語で表示します。文書や投稿の内容はそのままです。</p>
 <p class="status">対象は Git 管理の Markdown です。Word ファイルの編集、変更ごとの承諾・却下、キー入力ごとの履歴記録には対応していません。</p>
 </div>
 <section id="changes" class="columns">
 <div>
 <small>01　/　変更一覧</small>
-<h2>AIの編集で、必要な条件まで消えていませんか？</h2>
+<h2>30秒の待ち時間は、何秒に変わった？</h2>
 <p>VS Code で信頼済みのローカルフォルダーを開き、Git にコミットした Markdown を選びます。コマンドパレットから「DocV: Git 履歴から変更を表示」を実行して比較元を選びます。</p>
-<p>「変更履歴」または「原文差分」で <strong>変更一覧</strong> を開き、<strong>削除</strong> を選びます。この例では「再試行の前に利用者の確認を求める。」という一文が消えています。項目を選ぶと、本文の該当箇所に移動します。</p>
-<p>もう一度 <strong>変更一覧</strong> を開き、<strong>置換</strong> を選ぶと、タイムアウトが30秒から60秒に変わったことも確認できます。置換は前後を合わせて1件です。<strong>全件</strong> で追加を含むすべての変更に戻れます。</p>
+<p>「変更履歴」または「原文差分」で <strong>変更一覧</strong> を開き、<strong>置換</strong> を選びます。<strong>変更内容を検索</strong> に <code>30</code> と入力すると、置換3件のうち「30 → 60」の1件が残ります。選ぶと本文のその箇所に移動します。</p>
+<p>検索対象は変更部分です。変更前後の両方に一致しても置換は1件です。<strong>全件</strong> は検索語を残し、<strong>クリア</strong> は種類を残します。検索語は保存も送信もしません。</p>
+<p>AIの編集で必要な条件が消えていないか確かめるには、一覧を開き直して <strong>削除</strong> を選びます。この例では、再試行の前に確認を求める一文が削除されています。</p>
 </div>
 <fieldset class="examples">
 <legend>実画面を切り替える</legend>
-<input type="radio" name="example" id="show-deleted" checked><label for="show-deleted">削除 (1)</label>
+<input type="radio" name="example" id="show-search" checked><label for="show-search">「30」を検索</label>
 <input type="radio" name="example" id="show-replaced"><label for="show-replaced">置換 (3)</label>
+<input type="radio" name="example" id="show-deleted"><label for="show-deleted">削除 (1)</label>
+<figure class="screen searched">
+<a href="search-ja.png"><img src="search-ja.png" width="1065" height="1032" loading="lazy" alt="置換を選び、変更前の30で検索した結果の画面を拡大"></a>
+<figcaption>置換3件のうち1件が該当。接続の待ち時間は <span class="timeout"><del>30</del> <ins>60</ins> 秒</span>に変わりました。</figcaption>
+</figure>
 <figure class="screen deleted">
-<a href="removed-ja.png"><img src="removed-ja.png" width="1114" height="748" loading="lazy" alt="確認を求める一文だけを削除として表示した変更一覧を拡大"></a>
-<figcaption>削除は全4件のうち1件。絞り込んでも元の番号「4」が残ります。</figcaption>
+<a href="removed-ja.png"><img src="removed-ja.png" width="1065" height="1032" loading="lazy" alt="確認を求める一文だけを削除として表示した変更一覧を拡大"></a>
+<figcaption>4番の変更で「再試行の前に利用者の確認を求める。」が削除されました。</figcaption>
 </figure>
 <figure class="screen replaced">
-<a href="changes-ja.png"><img src="changes-ja.png" width="1114" height="748" loading="lazy" alt="変更一覧で30から60、2から3、5から10への置換を並べた画面を拡大"></a>
+<a href="changes-ja.png"><img src="changes-ja.png" width="1065" height="1032" loading="lazy" alt="変更一覧で30から60、2から3、5から10への置換を並べた画面を拡大"></a>
 <figcaption>接続待ちは30秒から60秒、再試行は2回から3回、間隔は5秒から10秒に変わりました。</figcaption>
 </figure>
 </fieldset>
@@ -182,6 +191,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.8.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
+<footer><span>DocV 1.9.0　/　VS Code デスクトップ版 1.95 以降と Git が必要</span><a href="#top">先頭に戻る ↑</a></footer>
 </body>
 </html>

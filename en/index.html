@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="ja" href="https://likkahanabusa.github.io/docv/">
 <link rel="alternate" hreflang="en" href="https://likkahanabusa.github.io/docv/en/">
 <link rel="alternate" hreflang="x-default" href="https://likkahanabusa.github.io/docv/">
-<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions and filter additions, deletions and replacements to spot requirements removed in AI edits.">
+<meta name="description" content="Review Markdown in VS Code like Word’s Track Changes. Compare Git revisions, search changed text by old or new value, and jump to a change to discuss it inline.">
 <title>Word-style Track Changes for Markdown in VS Code | DocV</title>
 <style>
 *{box-sizing:border-box}
@@ -76,7 +76,10 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 .examples input:checked+label{background:var(--green);color:white}
 .examples input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
 .examples figure{display:none;box-shadow:none;border:none;border-top:1px solid var(--line);border-radius:0}
-#show-deleted:checked~.deleted,#show-replaced:checked~.replaced{display:block}
+#show-search:checked~.searched,#show-replaced:checked~.replaced,#show-deleted:checked~.deleted{display:block}
+html[lang=ja] #changes strong,.timeout{white-space:nowrap}
+.examples .screen img{aspect-ratio:1.46;object-fit:cover;object-position:center}
+@media(max-width:520px){.examples label{font-size:13px;padding:7px 6px;margin:7px 0 10px 5px}}
 </style>
 </head>
 <body id="top">
@@ -90,38 +93,44 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 <div>
 <div class="label">VS CODE EXTENSION &nbsp; / &nbsp; MARKDOWN REVIEW</div>
 <h1>Review Markdown in VS&nbsp;Code with changes marked like <em>Word’s Track Changes</em></h1>
-<p>Compare a Git revision with the Markdown you’re editing. DocV strikes through deletions and underlines additions. Select a sentence to comment and follow replies in context.</p>
+<p>Compare a Git revision with the Markdown you’re editing. DocV strikes through deletions and underlines additions. Search for an old value, jump to the change and comment on the sentence.</p>
 <a class="install" href="https://marketplace.visualstudio.com/items?itemName=docv.docv-markdown-review">Get DocV on Marketplace</a>
-<a class="whats-new" href="#changes">What’s new in 1.8.0 ↓</a>
+<a class="whats-new" href="#changes">What’s new in 1.9.0 ↓</a>
 </div>
 <figure class="screen">
-<a href="../review-en.png"><img src="../review-en.png" width="1114" height="976" alt="Enlarge the DocV preview showing 30 seconds struck through and 60 seconds underlined"></a>
-<figcaption>DocV 1.8.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
+<a href="../review-en.png"><img src="../review-en.png" width="1065" height="1033" alt="Enlarge the DocV preview showing 30 seconds struck through and 60 seconds underlined"></a>
+<figcaption>DocV 1.9.0 in VS Code &nbsp; / &nbsp; Wait up to <del>30</del> <ins>60</ins> seconds.</figcaption>
 </figure>
 </div>
 <div class="notes">
-<p class="status">DocV 1.8.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
+<p class="status">DocV 1.9.0 is free for personal and commercial use. Compare, comment and trace changes without an AI account. External AI providers set their own fees and limits.</p>
 <p class="status">DocV uses Japanese when VS Code is set to Japanese and English otherwise. Your documents and comments stay in their original language.</p>
 <p class="status">DocV compares Markdown tracked in Git. It does not edit Word files, accept or reject individual revisions, or record every keystroke.</p>
 </div>
 <section id="changes" class="columns">
 <div>
 <small>01 &nbsp; / &nbsp; LIST CHANGES</small>
-<h2>Did an AI edit remove a requirement?</h2>
+<h2>What replaced the 30-second timeout?</h2>
 <p>In a trusted local folder in VS Code, open a Markdown file committed to Git. Run <strong>DocV: Show Changes from Git History</strong> from the Command Palette and select a base revision.</p>
-<p>In <strong>Track Changes</strong> or <strong>Source Diff</strong>, open <strong>List Changes</strong> and choose <strong>Deleted</strong>. In this example, the edit removed “Ask for confirmation before retrying.” Select the entry to jump to that line in context.</p>
-<p>Reopen <strong>List Changes</strong> and choose <strong>Replaced</strong> to see the timeout change from 30 to 60 seconds. Each pair of values counts as one replacement. Choose <strong>All</strong> to see every change, including additions.</p>
+<p>In <strong>Track Changes</strong> or <strong>Source Diff</strong>, open <strong>List Changes</strong> and choose <strong>Replaced</strong>. Enter <code>30</code> in <strong>Search changes</strong>. One of the three replacements matches. Select it to see the change from 30 to 60 seconds in context.</p>
+<p>DocV searches only changed text. A replacement counts once even if both sides match. <strong>All</strong> keeps your search term. <strong>Clear</strong> keeps the selected type. DocV never saves or sends your search term.</p>
+<p>Did an AI edit remove a requirement? Reopen the list and choose <strong>Deleted</strong>. Here, the instruction to ask for confirmation before retrying is gone.</p>
 </div>
 <fieldset class="examples">
-<legend>Compare the two views</legend>
-<input type="radio" name="example" id="show-deleted" checked><label for="show-deleted">Deleted (1)</label>
+<legend>Explore the screenshots</legend>
+<input type="radio" name="example" id="show-search" checked><label for="show-search">Find “30”</label>
 <input type="radio" name="example" id="show-replaced"><label for="show-replaced">Replaced (3)</label>
+<input type="radio" name="example" id="show-deleted"><label for="show-deleted">Deleted (1)</label>
+<figure class="screen searched">
+<a href="../search-en.png"><img src="../search-en.png" width="1065" height="1033" loading="lazy" alt="Enlarge the search for 30 in the original values of replacements"></a>
+<figcaption>One of three replacements matches. The timeout changed from <span class="timeout"><del>30</del> to <ins>60</ins> seconds.</span></figcaption>
+</figure>
 <figure class="screen deleted">
-<a href="../removed-en.png"><img src="../removed-en.png" width="1114" height="748" loading="lazy" alt="Enlarge the deleted instruction to ask for confirmation before retrying"></a>
-<figcaption>One of four changes is a deletion. It keeps its original number, 4.</figcaption>
+<a href="../removed-en.png"><img src="../removed-en.png" width="1065" height="1033" loading="lazy" alt="Enlarge the deleted instruction to ask for confirmation before retrying"></a>
+<figcaption>Change 4 removed “Ask the user for confirmation before retrying.”</figcaption>
 </figure>
 <figure class="screen replaced">
-<a href="../changes-en.png"><img src="../changes-en.png" width="1114" height="748" loading="lazy" alt="Enlarge the three replacements from 30 to 60, 2 to 3 and 5 to 10"></a>
+<a href="../changes-en.png"><img src="../changes-en.png" width="1065" height="1033" loading="lazy" alt="Enlarge the three replacements from 30 to 60, 2 to 3 and 5 to 10"></a>
 <figcaption>The timeout went from 30 to 60 seconds, retries from 2 to 3, and the delay from 5 to 10 seconds.</figcaption>
 </figure>
 </fieldset>
@@ -182,6 +191,6 @@ html[lang=en] h1{font-size:clamp(31px,3.1vw,43px)}
 </div>
 </section>
 </main>
-<footer><span>DocV 1.8.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>DocV 1.9.0 &nbsp; / &nbsp; Requires VS Code desktop 1.95 or later and Git on your PATH</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
